@@ -16,7 +16,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UUID = "taskbar-widgets@puneet"
-REPO = "puneetindersingh/linux-taskbar-widgets"
+REPO = "puneetindersingh/linux-mint-taskbar-widgets"
 VERSION_URL = "https://raw.githubusercontent.com/%s/main/%s/files/%s/metadata.json" % (REPO, UUID, UUID)
 ARCHIVE_URL = "https://github.com/%s/archive/refs/heads/main.tar.gz" % REPO
 

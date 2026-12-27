@@ -1,10 +1,20 @@
 # Taskbar Widgets
 
-Live widgets for your Linux taskbar. A glass strip for the Cinnamon panel (Linux Mint) that puts your Claude Code usage limit next to the numbers you actually glance at: weather, laptop battery (with watts and time left), CPU, RAM, GPU and the battery of your wireless keyboard and mouse. Every part of it can be changed, and you can drag widgets around right on the panel.
+Want your CPU, RAM, GPU, temperatures, weather and battery on the Linux Mint taskbar without lining up five separate applets? This is one applet that does the lot. Pick the widgets you care about and drag them into the order you like.
 
-![Taskbar Widgets on the panel](screenshot.png)
+![Linux Mint taskbar showing weather, uptime, CPU, RAM, GPU, keyboard and mouse battery and Claude Code usage](screenshot.png)
 
-## Widgets
+## What it can show
+
+- **System monitor:** CPU usage, temperature and speed, RAM, swap, GPU (AMD and NVIDIA), fan speed, load, uptime
+- **Weather:** current temperature and conditions for your city, no account or API key
+- **Laptop battery:** charge, time left, watts and battery health
+- **Wireless devices:** keyboard, mouse and headset battery, with exact percentages for many Logitech devices
+- **Disk and network:** free space, read and write speed, download, upload, Wi-Fi signal
+- **Claude Code:** how much of your weekly usage limit is gone, and when it resets
+- **Anything else:** a clock, or the output of your own command
+
+## Every widget
 
 Turn on as many as you like, in any order, as many times as you like.
 
@@ -91,12 +101,17 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="046d", TAG+="uaccess"
 
 Turn it off under Advanced > Wireless device batteries if you do not need it.
 
-## Requirements
+## Will it work on my computer?
 
-- Cinnamon (tested on Cinnamon 6.6, Linux Mint 22.3)
-- `python3` (Logitech battery reader and the Claude Code status line script)
-- `curl` or `wget` (only for the weather widget)
-- `nvidia-smi` (only for NVIDIA GPU figures)
+It needs the **Cinnamon** desktop, which is the main edition of Linux Mint. Tested on Linux Mint 22.3 with Cinnamon 6.6. Other distros running Cinnamon (LMDE, Ubuntu Cinnamon, Fedora Cinnamon) should be fine, but they are untested.
+
+It does **not** work on Linux Mint Xfce or MATE, or on GNOME or KDE Plasma. Not sure which you have? Run `echo $XDG_CURRENT_DESKTOP`. You want `X-Cinnamon`.
+
+It also uses:
+
+- `python3` for the settings page, the Logitech battery reader and the Claude Code scripts
+- `curl` or `wget`, only for the weather widget
+- `nvidia-smi`, only for NVIDIA GPU figures
 
 ## Privacy
 

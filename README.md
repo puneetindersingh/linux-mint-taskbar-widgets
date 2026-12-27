@@ -1,28 +1,52 @@
-# Taskbar Widgets
+# Taskbar Widgets for Linux Mint
 
-Live widgets for your Linux taskbar. A glass strip for the Cinnamon panel (Linux Mint) that puts your Claude Code usage limit next to the numbers you actually glance at: weather, laptop battery (with watts and time left), CPU, RAM, GPU and the battery of your wireless keyboard and mouse. Every part of it can be changed, and you can drag widgets around right on the panel.
+Want your CPU, RAM, GPU, temperatures, weather and battery on the Linux Mint taskbar without lining up five separate applets? This is one applet that does the lot. Pick the widgets you care about and drag them into the order you like.
 
-![Taskbar Widgets on the panel](taskbar-widgets@puneet/screenshot.png)
+![Linux Mint taskbar showing weather, uptime, CPU, RAM, GPU, keyboard and mouse battery and Claude Code usage](taskbar-widgets@puneet/screenshot.png)
+
+## What it can show
+
+- **System monitor:** CPU usage, temperature and speed, RAM, swap, GPU (AMD and NVIDIA), fan speed, load, uptime
+- **Weather:** current temperature and conditions for your city, no account or API key
+- **Laptop battery:** charge, time left, watts and battery health
+- **Wireless devices:** keyboard, mouse and headset battery, with exact percentages for many Logitech devices
+- **Disk and network:** free space, read and write speed, download, upload, Wi-Fi signal
+- **Claude Code:** how much of your weekly usage limit is gone, and when it resets
+- **Anything else:** a clock, or the output of your own command
 
 ## Install
 
-Paste this one line into a terminal on Linux Mint (Cinnamon):
+Open a terminal, paste this line and press Enter:
 
 ```sh
-d=$(mktemp -d) && wget -qO- https://github.com/puneetindersingh/linux-taskbar-widgets/archive/refs/heads/main.tar.gz | tar xz -C "$d" --strip-components=1 && sh "$d/install.sh"
+d=$(mktemp -d) && wget -qO- https://github.com/puneetindersingh/linux-mint-taskbar-widgets/archive/refs/heads/main.tar.gz | tar xz -C "$d" --strip-components=1 && sh "$d/install.sh"
 ```
 
-It puts itself on the panel. Click **Set city** on it to choose your weather location.
+It lands on your taskbar by itself. No sudo, because it installs for your user only. Click **Set city** on it to choose where the weather is for.
 
-No sudo needed: it installs for your user only. To update later, click the strip > **Add or change widgets** > **Check for updates**, or run the same line again. Your settings are kept.
+**Update:** click the strip > **Add or change widgets** > **Check for updates**, or run the same line again. Your settings are kept.
 
-To remove it, take it off the panel, then delete `~/.local/share/cinnamon/applets/taskbar-widgets@puneet`.
+**Remove:** right click the panel > **Applets**, take Taskbar Widgets off, then delete `~/.local/share/cinnamon/applets/taskbar-widgets@puneet`.
 
-**From Cinnamon Spices** (once listed): System Settings > Applets > Download, search for Taskbar Widgets.
+## Choose your widgets
 
-The repo uses the Cinnamon Spices layout: the applet itself lives in `taskbar-widgets@puneet/files/taskbar-widgets@puneet/`. `tools/make_schema.py` generates `settings-schema.json`.
+Click the strip, then **Add or change widgets**.
 
-## Widgets
+![Taskbar Widgets settings: add, remove and reorder widgets](docs/settings.png)
+
+## Will it work on my computer?
+
+It needs the **Cinnamon** desktop, which is the main edition of Linux Mint. Tested on Linux Mint 22.3 with Cinnamon 6.6. Other distros running Cinnamon (LMDE, Ubuntu Cinnamon, Fedora Cinnamon) should be fine, but they are untested.
+
+It does **not** work on Linux Mint Xfce or MATE, or on GNOME or KDE Plasma. Not sure which you have? Run `echo $XDG_CURRENT_DESKTOP`. You want `X-Cinnamon`.
+
+It also uses:
+
+- `python3` for the settings page, the Logitech battery reader and the Claude Code scripts
+- `curl` or `wget`, only for the weather widget
+- `nvidia-smi`, only for NVIDIA GPU figures
+
+## Every widget
 
 Turn on as many as you like, in any order, as many times as you like.
 
@@ -87,6 +111,8 @@ The figure updates while a Claude Code session is open. When the reading is olde
 
 ## Claude buddy
 
+![Pixel critter hammering while Claude Code works](docs/claude-buddy.gif)
+
 An optional pixel critter in Claude's clay colour. It hammers away while a Claude Code session is working, holds up a "!" when one is waiting for your answer or a permission, blinks when idle and sleeps when no session is running. From 1 December to 6 January it wears a Santa hat and has a little Christmas tree beside it. To use it, set **Draw as** to "Claude buddy (animated)" on the Claude weekly limit widget: the critter takes the place of the ring, with the % beside it.
 
 It learns what Claude Code is doing from a small hook script, `claude-activity.py`. The Connect button sets it up. By hand: add it to `~/.claude/settings.json` under `"hooks"` for each of these events: `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Notification`, `Stop`, `SessionStart` and `SessionEnd` (use `"matcher": "*"` for the two tool events):
@@ -109,16 +135,17 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="046d", TAG+="uaccess"
 
 Turn it off under Advanced > Wireless device batteries if you do not need it.
 
-## Requirements
-
-- Cinnamon (tested on Cinnamon 6.6, Linux Mint 22.3)
-- `python3` (Logitech battery reader and the Claude Code status line script)
-- `curl` or `wget` (only for the weather widget)
-- `nvidia-smi` (only for NVIDIA GPU figures)
-
 ## Privacy
 
 Nothing leaves your computer except requests to [Open-Meteo](https://open-meteo.com/) (no key, no account): the city you type in the location search, and the weather for the place you picked while the widget is on. The suggested city comes from your time zone setting, without going online. **Check for updates** contacts GitHub, only when you press it. Custom commands run exactly what you type.
+
+## Problems or ideas
+
+[Open an issue](https://github.com/puneetindersingh/linux-mint-taskbar-widgets/issues). Your Cinnamon version (`cinnamon --version`) and a screenshot help a lot.
+
+## For developers
+
+The repo uses the Cinnamon Spices layout: the applet lives in `taskbar-widgets@puneet/files/taskbar-widgets@puneet/`. `tools/make_schema.py` generates `settings-schema.json`, and `sh install.sh` installs your working copy.
 
 ## Licence
 
